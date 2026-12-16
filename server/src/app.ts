@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import cookieParser from 'cookie-parser';
 import { config } from './config';
+import { prisma } from './lib/prisma';
 import { errorHandler } from './middleware/error';
 import { authRouter } from './modules/auth.routes';
 import { usersRouter } from './modules/users.routes';
@@ -45,6 +46,11 @@ export function createApp() {
   if (!config.isProd) app.use(morgan('dev'));
 
   app.get('/api/health', (_req, res) => res.json({ ok: true }));
+  // Separate from /api/health, which is pinged constantly and would keep the database from sleeping.
+  app.get('/api/health/db', async (_req, res) => {
+    await prisma.$queryRaw`SELECT 1`;
+    res.json({ ok: true, database: true });
+  });
   app.use('/api/auth', authRouter);
   app.use('/api/users', usersRouter);
   app.use('/api/clients', clientsRouter);
