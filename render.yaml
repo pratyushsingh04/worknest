@@ -14,10 +14,9 @@ services:
         value: production
       - key: JWT_SECRET
         generateValue: true
+      # Neon connection string (the direct one, without "-pooler"). Set it in Render's dashboard.
       - key: DATABASE_URL
-        fromDatabase:
-          name: worknest-db
-          property: connectionString
+        sync: false
       - key: WEB_ORIGIN
         value: https://worknest-snowy-five.vercel.app
       # The in-app assistant is off until one of these keys is set. GEMINI_API_KEY and
@@ -34,10 +33,3 @@ services:
         sync: false
       - key: COMPANY_NAME
         sync: false
-
-# Render's free Postgres expires after 30 days. For something permanent, replace
-# DATABASE_URL above with a Neon (or other hosted Postgres) connection string.
-databases:
-  - name: worknest-db
-    plan: free
-    region: singapore
