@@ -13,7 +13,7 @@ export function errorHandler(err: unknown, _req: Request, res: Response, _next: 
     return res.status(409).json({ error: 'A record with these details already exists' });
   }
   if (err instanceof Prisma.PrismaClientInitializationError) {
-    console.error('Database unreachable. Is "npm run db:start" running?');
+    console.error('Database unreachable. Locally: is "npm run db:start" running? Hosted: check DATABASE_URL.');
     return res.status(503).json({ error: 'The database is not reachable right now. Please try again in a moment.' });
   }
   console.error(err);
