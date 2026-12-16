@@ -157,4 +157,6 @@ The app is two services plus a database:
 | API (`server/`) | **Render** (or Railway/Fly) | `render.yaml` is included. Needs a long-running Node process for Socket.io, so it can't run on Vercel |
 | Database | **Neon** (or any Postgres) | Put its connection string in the API's `DATABASE_URL` |
 
-On the API set `CLIENT_ORIGIN` to the Vercel URL. After the first deploy, run `npm run db:setup` in the API's shell to create your owner account and get the set-password link.
+On the API set `WEB_ORIGIN` to the Vercel URL, plus `ADMIN_EMAIL`, `ADMIN_NAME` and `COMPANY_NAME`. Use Neon's direct connection string (without `-pooler`) for `DATABASE_URL`. Each deploy creates any missing tables, and the first start creates your owner account and prints the set-password link in the API's logs.
+
+To check the database connection, open `/api/health/db` on the deployed site. `/api/health` only shows that the API process is running.
